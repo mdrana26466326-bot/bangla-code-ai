@@ -3,22 +3,23 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>বাংলা গেমিং ডিসপ্লে - Liquid Glass</title>
+  <title>ᴍᴜᴀᴍᴍᴀʀ ʏᴛ | গেমিং ডিসপ্লে</title>
   <style>
     * {
       box-sizing: border-box;
-      font-family: 'Segoe UI', sans-serif;
+      font-family: 'Segoe UI', system-ui, sans-serif;
       -webkit-tap-highlight-color: transparent;
     }
     body {
       margin: 0;
       min-height: 100vh;
-      /* রঙিন লিকুইড ব্যাকগ্রাউন্ড যাতে গ্লাস ইফেক্ট দারুণ ফুটে ওঠে */
-      background: radial-gradient(circle at 15% 20%, #0ea5e9 0%, transparent 45%),
-                  radial-gradient(circle at 85% 75%, #8b5cf6 0%, transparent 45%),
-                  radial-gradient(circle at 50% 50%, #0f172a 0%, #050811 100%);
-      color: #f8fafc;
-      padding: 18px 14px;
+      /* পরিষ্কার গভীর রাতের ব্যাকগ্রাউন্ড ও হালকা অররা আলো */
+      background:
+        radial-gradient(circle at 12% 15%, rgba(56, 189, 248, 0.22), transparent 42%),
+        radial-gradient(circle at 88% 82%, rgba(168, 85, 247, 0.20), transparent 45%),
+        linear-gradient(160deg, #060913 0%, #0b1120 55%, #050811 100%);
+      color: #f1f5f9;
+      padding: 16px 14px 32px;
       overflow-x: hidden;
       position: relative;
     }
@@ -28,73 +29,96 @@
       position: relative;
       z-index: 2;
     }
+    /* উপরে আপনার নাম */
+    .creator-badge {
+      display: flex;
+      justify-content: center;
+      margin-bottom: 10px;
+    }
+    .creator-name {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 16px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      color: #e0f2fe;
+      background: rgba(255, 255, 255, 0.05);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border: 1px solid rgba(125, 211, 252, 0.35);
+      box-shadow: 0 4px 18px rgba(14, 165, 233, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.3);
+    }
     h1 {
       text-align: center;
-      font-size: 22px;
-      margin-bottom: 18px;
-      color: #e0f2fe;
-      text-shadow: 0 2px 12px rgba(56, 189, 248, 0.5);
-      letter-spacing: 0.5px;
+      font-size: 21px;
+      margin: 4px 0 18px;
+      font-weight: 700;
+      color: #f8fafc;
+      text-shadow: 0 2px 14px rgba(125, 211, 252, 0.3);
     }
-    /* স্বচ্ছ লিকুইড গ্লাস কার্ড */
-    .glass-card {
-      background: rgba(255, 255, 255, 0.08);
-      backdrop-filter: blur(18px);
-      -webkit-backdrop-filter: blur(18px);
-      border: 1px solid rgba(255, 255, 255, 0.22);
-      border-top: 1px solid rgba(255, 255, 255, 0.4);
-      border-left: 1px solid rgba(255, 255, 255, 0.35);
-      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35),
-                  inset 0 1px 1px rgba(255, 255, 255, 0.25);
+    /* স্বচ্ছ ক্রিস্টাল গ্লাস কার্ড (ঘোলা বা ভারী রঙ নয়) */
+    .glass-panel {
+      background: rgba(255, 255, 255, 0.035);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
       border-radius: 20px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-top: 1px solid rgba(255, 255, 255, 0.36);
+      border-left: 1px solid rgba(255, 255, 255, 0.24);
+      box-shadow:
+        0 12px 28px rgba(0, 0, 0, 0.35),
+        inset 0 1px 0 rgba(255, 255, 255, 0.18);
       padding: 16px;
-      margin-bottom: 16px;
-      position: relative;
-      overflow: hidden;
-      transition: transform 0.15s ease;
+      margin-bottom: 15px;
+      transition: transform 0.15s ease, border-color 0.2s ease;
     }
-    .glass-card:active {
-      transform: scale(0.985);
+    .glass-panel:active {
+      transform: scale(0.99);
+      border-color: rgba(125, 211, 252, 0.45);
     }
-    .glass-card h2 {
+    .glass-panel h2 {
       margin: 0 0 10px;
-      font-size: 16px;
-      color: #7dd3fc;
+      font-size: 15px;
       font-weight: 600;
+      color: #7dd3fc;
     }
     .fps-box {
       font-size: 36px;
       font-weight: 800;
-      background: linear-gradient(90deg, #38bdf8, #a78bfa, #34d399);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
+      line-height: 1.15;
+      color: #facc15;
+      text-shadow: 0 0 18px rgba(250, 204, 21, 0.25);
     }
     small {
-      color: #cbd5e1;
+      color: #94a3b8;
     }
-    /* গ্লাস বাটন */
     button {
-      background: rgba(255, 255, 255, 0.14);
-      backdrop-filter: blur(10px);
-      color: #ffffff;
-      border: 1px solid rgba(255, 255, 255, 0.3);
-      padding: 10px 15px;
-      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.06);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      color: #f8fafc;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      border-top: 1px solid rgba(255, 255, 255, 0.4);
+      padding: 9px 14px;
+      border-radius: 11px;
       font-weight: 600;
+      font-size: 13px;
       cursor: pointer;
-      margin: 5px 5px 0 0;
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
-      transition: all 0.2s ease;
+      margin: 4px 5px 0 0;
+      transition: all 0.15s ease;
     }
     button:active {
-      transform: scale(0.94);
-      background: rgba(255, 255, 255, 0.25);
+      transform: scale(0.95);
+      background: rgba(125, 211, 252, 0.18);
     }
     .react-box {
-      height: 115px;
-      border-radius: 15px;
-      background: rgba(15, 23, 42, 0.45);
-      border: 1px solid rgba(255, 255, 255, 0.18);
+      min-height: 110px;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.025);
+      border: 1px solid rgba(255, 255, 255, 0.14);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -103,47 +127,57 @@
       padding: 12px;
       user-select: none;
       cursor: pointer;
-      transition: background 0.2s ease;
+      transition: background 0.2s ease, border-color 0.2s ease;
     }
     textarea {
       width: 100%;
-      height: 90px;
-      background: rgba(15, 23, 42, 0.45);
+      height: 88px;
+      background: rgba(255, 255, 255, 0.03);
       color: #f8fafc;
-      border: 1px solid rgba(255, 255, 255, 0.22);
+      border: 1px solid rgba(255, 255, 255, 0.18);
       border-radius: 12px;
       padding: 10px;
-      margin-top: 6px;
+      margin-top: 4px;
       outline: none;
+      resize: vertical;
+    }
+    textarea:focus {
+      border-color: rgba(125, 211, 252, 0.55);
     }
     textarea::placeholder {
-      color: #94a3b8;
+      color: #64748b;
     }
-    /* টাচ করলে পানির ফোঁটার মতো রিং */
-    .water-ripple {
+
+    /* পানির ঢেউ (Water Wave) */
+    .water-wave {
       position: fixed;
       border-radius: 50%;
       pointer-events: none;
-      transform: translate(-50%, -50%) scale(0);
-      background: radial-gradient(circle, rgba(255,255,255,0.45) 0%, rgba(56,189,248,0.2) 50%, transparent 75%);
-      border: 1.5px solid rgba(255, 255, 255, 0.65);
-      animation: rippleWave 0.75s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+      transform: translate(-50%, -50%) scale(0.1);
+      border: 1.5px solid rgba(125, 211, 252, 0.8);
+      background: radial-gradient(circle, rgba(186, 230, 253, 0.18) 0%, rgba(56, 189, 248, 0.06) 65%, transparent 100%);
+      box-shadow: 0 0 10px rgba(125, 211, 252, 0.25), inset 0 0 8px rgba(255, 255, 255, 0.25);
+      animation: waterExpand var(--dur, 0.9s) cubic-bezier(0.16, 1, 0.3, 1) forwards;
       z-index: 9998;
     }
-    @keyframes rippleWave {
+    @keyframes waterExpand {
       0% {
-        width: 10px;
-        height: 10px;
+        width: 12px;
+        height: 12px;
         opacity: 0.95;
-        transform: translate(-50%, -50%) scale(0.3);
+        transform: translate(-50%, -50%) scale(0.2);
+      }
+      70% {
+        opacity: 0.45;
       }
       100% {
-        width: 190px;
-        height: 190px;
+        width: 210px;
+        height: 210px;
         opacity: 0;
-        transform: translate(-50%, -50%) scale(1.4);
+        transform: translate(-50%, -50%) scale(1.35);
       }
     }
+
     #colorOverlay {
       display: none;
       position: fixed;
@@ -159,17 +193,20 @@
 </head>
 <body>
   <div class="container">
-    <h1>💧 বাংলা লিকুইড গ্লাস ডিসপ্লে</h1>
+    <div class="creator-badge">
+      <div class="creator-name">⚡ ᴍᴜᴀᴍᴍᴀʀ ʏᴛ</div>
+    </div>
+    <h1>🎮 বাংলা গেমিং ডিসপ্লে</h1>
 
     <!-- ১. লাইভ স্ক্রিন FPS -->
-    <div class="glass-card">
+    <div class="glass-panel">
       <h2>১. লাইভ ডিসপ্লে FPS</h2>
       <div class="fps-box"><span id="fps">0</span> FPS</div>
       <small>স্ক্রিন রেজোলিউশন: <span id="res"></span></small>
     </div>
 
     <!-- ২. র‍্যাকশন টাইম টেস্ট -->
-    <div class="glass-card">
+    <div class="glass-panel">
       <h2>২. টাচ স্পিড / র‍্যাকশন টেস্ট</h2>
       <div id="reactBox" class="react-box" onclick="handleReaction()">
         শুরু করতে এখানে চাপুন
@@ -177,7 +214,7 @@
     </div>
 
     <!-- ৩. ডিসপ্লে কালার টেস্ট -->
-    <div class="glass-card">
+    <div class="glass-panel">
       <h2>৩. ডিসপ্লে কালার ও পিক্সেল চেক</h2>
       <button onclick="showColor('#ff0000')">লাল</button>
       <button onclick="showColor('#00ff00')">সবুজ</button>
@@ -187,7 +224,7 @@
     </div>
 
     <!-- ৪. গেমিং সেটিংস নোট -->
-    <div class="glass-card">
+    <div class="glass-panel">
       <h2>৪. গেম সেন্সিটিভিটি নোট</h2>
       <textarea id="noteInput" placeholder="যেমন: General 95, Red Dot 88..."></textarea>
       <button onclick="saveNote()">সেভ করুন</button>
@@ -198,24 +235,31 @@
   <div id="colorOverlay" onclick="this.style.display='none'">বন্ধ করতে স্ক্রিনে চাপুন</div>
 
   <script>
-    // স্ক্রিনের যেখানেই টাচ করবেন সেখানে পানির ঢেউ তৈরি হবে
-    function createWaterDrop(x, y) {
-      const ripple = document.createElement('div');
-      ripple.className = 'water-ripple';
-      ripple.style.left = x + 'px';
-      ripple.style.top = y + 'px';
-      document.body.appendChild(ripple);
-      setTimeout(() => ripple.remove(), 760);
+    // টাচ করলে পরপর ৩টি পানির ঢেউ ছড়াবে
+    function spawnWaterWaves(x, y) {
+      const delays = [0, 130, 260];
+      const durations = ['0.85s', '0.95s', '1.05s'];
+      delays.forEach((delay, idx) => {
+        setTimeout(() => {
+          const wave = document.createElement('div');
+          wave.className = 'water-wave';
+          wave.style.left = x + 'px';
+          wave.style.top = y + 'px';
+          wave.style.setProperty('--dur', durations[idx]);
+          document.body.appendChild(wave);
+          setTimeout(() => wave.remove(), 1100);
+        }, delay);
+      });
     }
 
     document.addEventListener('touchstart', (e) => {
       for (let i = 0; i < e.touches.length; i++) {
-        createWaterDrop(e.touches[i].clientX, e.touches[i].clientY);
+        spawnWaterWaves(e.touches[i].clientX, e.touches[i].clientY);
       }
     }, { passive: true });
 
     document.addEventListener('mousedown', (e) => {
-      createWaterDrop(e.clientX, e.clientY);
+      spawnWaterWaves(e.clientX, e.clientY);
     });
 
     // FPS ও রেজোলিউশন
@@ -238,23 +282,27 @@
     function handleReaction() {
       if (state === 'idle' || state === 'done') {
         state = 'waiting';
-        box.style.background = 'rgba(220, 38, 38, 0.55)';
+        box.style.background = 'rgba(220, 38, 38, 0.25)';
+        box.style.borderColor = 'rgba(248, 113, 113, 0.5)';
         box.textContent = 'সবুজ হওয়া পর্যন্ত অপেক্ষা করুন...';
         timer = setTimeout(() => {
           state = 'ready';
           startTime = performance.now();
-          box.style.background = 'rgba(22, 163, 74, 0.65)';
+          box.style.background = 'rgba(22, 163, 74, 0.30)';
+          box.style.borderColor = 'rgba(74, 222, 128, 0.55)';
           box.textContent = 'এখনই চাপুন!';
         }, 1500 + Math.random() * 2000);
       } else if (state === 'waiting') {
         clearTimeout(timer);
         state = 'done';
-        box.style.background = 'rgba(15, 23, 42, 0.45)';
+        box.style.background = 'rgba(255, 255, 255, 0.025)';
+        box.style.borderColor = 'rgba(255, 255, 255, 0.14)';
         box.textContent = 'আগেই চেপে ফেলেছেন! আবার চেষ্টা করতে চাপুন';
       } else if (state === 'ready') {
         const diff = Math.round(performance.now() - startTime);
         state = 'done';
-        box.style.background = 'rgba(15, 23, 42, 0.45)';
+        box.style.background = 'rgba(255, 255, 255, 0.025)';
+        box.style.borderColor = 'rgba(255, 255, 255, 0.14)';
         box.textContent = 'আপনার স্পিড: ' + diff + ' ms (আবার খেলতে চাপুন)';
       }
     }
