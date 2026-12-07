@@ -1,10 +1,188 @@
 <!DOCTYPE html>
 <html lang="bn">
 <head>
-  <meta charset="UTF-8">
-  <title>বাংলা-কোড-এআই</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>বাংলা গেমিং ডিসপ্লে</title>
+  <style>
+    * { box-sizing: border-box; font-family: sans-serif; }
+    body {
+      margin: 0;
+      background: #090d16;
+      color: #e2e8f0;
+      padding: 16px;
+    }
+    .container {
+      max-width: 480px;
+      margin: auto;
+    }
+    h1 {
+      text-align: center;
+      color: #38bdf8;
+      font-size: 22px;
+      margin-bottom: 16px;
+    }
+    .card {
+      background: #111827;
+      border: 1px solid #1e293b;
+      border-radius: 14px;
+      padding: 16px;
+      margin-bottom: 14px;
+    }
+    .card h2 {
+      margin: 0 0 8px;
+      font-size: 16px;
+      color: #22c55e;
+    }
+    .fps-box {
+      font-size: 32px;
+      font-weight: bold;
+      color: #facc15;
+    }
+    button {
+      background: #2563eb;
+      color: white;
+      border: none;
+      padding: 10px 14px;
+      border-radius: 8px;
+      font-weight: bold;
+      cursor: pointer;
+      margin: 4px 4px 0 0;
+    }
+    .react-box {
+      height: 110px;
+      border-radius: 10px;
+      background: #1e293b;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: bold;
+      text-align: center;
+      padding: 10px;
+      user-select: none;
+      cursor: pointer;
+    }
+    textarea {
+      width: 100%;
+      height: 90px;
+      background: #0f172a;
+      color: #f8fafc;
+      border: 1px solid #334155;
+      border-radius: 8px;
+      padding: 10px;
+      margin-top: 8px;
+    }
+    #colorOverlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      align-items: center;
+      justify-content: center;
+      font-weight: bold;
+      color: #fff;
+      text-shadow: 0 1px 4px #000;
+    }
+  </style>
 </head>
 <body>
-  <h1>বাংলা-কোড-এআই লাইভ হচ্ছে!</h1>
+  <div class="container">
+    <h1>🎮 বাংলা গেমিং ডিসপ্লে</h1>
+
+    <!-- লাইভ স্ক্রিন FPS -->
+    <div class="card">
+      <h2>১. লাইভ ডিসপ্লে FPS</h2>
+      <div class="fps-box"><span id="fps">0</span> FPS</div>
+      <small>স্ক্রিন রেজোলিউশন: <span id="res"></span></small>
+    </div>
+
+    <!-- র‍্যাকশন টাইম টেস্ট -->
+    <div class="card">
+      <h2>২. টাচ স্পিড / র‍্যাকশন টেস্ট</h2>
+      <div id="reactBox" class="react-box" onclick="handleReaction()">
+        শুরু করতে এখানে চাপুন
+      </div>
+    </div>
+
+    <!-- ডিসপ্লে কালার টেস্ট -->
+    <div class="card">
+      <h2>৩. ডিসপ্লে কালার ও পিক্সেল চেক</h2>
+      <button onclick="showColor('#ff0000')">লাল</button>
+      <button onclick="showColor('#00ff00')">সবুজ</button>
+      <button onclick="showColor('#0000ff')">নীল</button>
+      <button onclick="showColor('#ffffff')">সাদা</button>
+      <button onclick="showColor('#000000')">কালো</button>
+    </div>
+
+    <!-- গেমিং সেটিংস নোট -->
+    <div class="card">
+      <h2>৪. গেম সেন্সিটিভিটি নোট</h2>
+      <textarea id="noteInput" placeholder="যেমন: General 95, Red Dot 88..."></textarea>
+      <button onclick="saveNote()">সেভ করুন</button>
+      <small id="saveMsg" style="color:#22c55e; margin-left:8px;"></small>
+    </div>
+  </div>
+
+  <div id="colorOverlay" onclick="this.style.display='none'">বন্ধ করতে স্ক্রিনে চাপুন</div>
+
+  <script>
+    // FPS ও রেজোলিউশন
+    document.getElementById('res').textContent = window.innerWidth + ' x ' + window.innerHeight;
+    let frames = 0, lastTime = performance.now();
+    function countFPS(now) {
+      frames++;
+      if (now - lastTime >= 1000) {
+        document.getElementById('fps').textContent = frames;
+        frames = 0;
+        lastTime = now;
+      }
+      requestAnimationFrame(countFPS);
+    }
+    requestAnimationFrame(countFPS);
+
+    // র‍্যাকশন টাইম টেস্ট
+    let state = 'idle', startTime = 0, timer = null;
+    const box = document.getElementById('reactBox');
+    function handleReaction() {
+      if (state === 'idle' || state === 'done') {
+        state = 'waiting';
+        box.style.background = '#b91c1c';
+        box.textContent = 'সবুজ হওয়া পর্যন্ত অপেক্ষা করুন...';
+        timer = setTimeout(() => {
+          state = 'ready';
+          startTime = performance.now();
+          box.style.background = '#16a34a';
+          box.textContent = 'এখনই চাপুন!';
+        }, 1500 + Math.random() * 2000);
+      } else if (state === 'waiting') {
+        clearTimeout(timer);
+        state = 'done';
+        box.style.background = '#1e293b';
+        box.textContent = 'আগেই চেপে ফেলেছেন! আবার চেষ্টা করতে চাপুন';
+      } else if (state === 'ready') {
+        const diff = Math.round(performance.now() - startTime);
+        state = 'done';
+        box.style.background = '#1e293b';
+        box.textContent = 'আপনার স্পিড: ' + diff + ' ms (আবার খেলতে চাপুন)';
+      }
+    }
+
+    // ডিসপ্লে কালার চেক
+    function showColor(hex) {
+      const ov = document.getElementById('colorOverlay');
+      ov.style.background = hex;
+      ov.style.display = 'flex';
+    }
+
+    // নোট সেভ
+    const noteInput = document.getElementById('noteInput');
+    noteInput.value = localStorage.getItem('gaming_note') || '';
+    function saveNote() {
+      localStorage.setItem('gaming_note', noteInput.value);
+      const msg = document.getElementById('saveMsg');
+      msg.textContent = 'সেভ হয়েছে!';
+      setTimeout(() => msg.textContent = '', 2000);
+    }
+  </script>
 </body>
 </html>
